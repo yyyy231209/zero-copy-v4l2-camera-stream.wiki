@@ -1,4 +1,4 @@
-# 3. 软件环境 / Software Setup
+# 3. 软件环境
 
 ## 系统依赖
 
@@ -7,7 +7,7 @@ sudo apt-get update
 sudo apt-get install -y build-essential v4l-utils
 ```
 
-核心库只有 MPP：
+项目使用以下系统接口和外部库：
 
 | 依赖 | 用途 |
 |---|---|

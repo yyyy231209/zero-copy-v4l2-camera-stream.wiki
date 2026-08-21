@@ -1,4 +1,4 @@
-# 4. 服务部署 / Service Deployment
+# 4. 服务部署
 
 ## systemd 单元示例
 
@@ -36,7 +36,7 @@ sudo systemctl status v4l2-camera-stream.service
 journalctl -u v4l2-camera-stream.service -f
 ```
 
-## 生产部署注意事项
+## 部署检查
 
 - 不要把 `/dev/video29` 写死到 systemd；使用 `/dev/v4l/by-path` 或 udev 别名。
 - 先用 `v4l2-ctl` 验证格式，再启动服务。

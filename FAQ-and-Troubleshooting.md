@@ -1,6 +1,6 @@
-# 7. 常见问题 / FAQ & Troubleshooting
+# 7. 常见问题
 
-## Q: `/dev/video29` 不存在
+## `/dev/video29` 不存在
 
 `video29` 只是历史设备节点示例，不是固定要求。
 
@@ -18,7 +18,7 @@ v4l2-ctl --device=/dev/videoN --list-formats-ext
 
 生产部署请使用 `/dev/v4l/by-path` 或 udev 别名。
 
-## Q: V4L2 open failed
+## V4L2 open failed
 
 ```bash
 # 检查设备权限
@@ -31,7 +31,7 @@ dmesg | tail -50
 
 服务默认需要访问 V4L2 和 DMA-heap；调试时可用 `sudo`，生产应配置专用服务用户权限，而不是长期依赖 root。
 
-## Q: 编译找不到 `rockchip/rk_mpi.h`
+## 编译找不到 `rockchip/rk_mpi.h`
 
 MPP 的头文件没有安装或安装路径不在 `/usr/local/include`。重新执行 MPP 安装步骤，并确认：
 
@@ -40,7 +40,7 @@ find /usr/local/include -path '*rockchip/rk_mpi.h'
 find /usr/include -path '*rockchip/rk_mpi.h'
 ```
 
-## Q: MPP decoder/encoder init failed
+## MPP 解码器或编码器初始化失败
 
 常见原因：
 
@@ -51,7 +51,7 @@ find /usr/include -path '*rockchip/rk_mpi.h'
 
 先关闭其他媒体程序，再用 `v4l2-ctl` 确认格式。
 
-## Q: ffplay 黑屏或无法解码
+## ffplay 黑屏或无法解码
 
 ```bash
 ffplay -fflags nobuffer -flags low_delay -framedrop \
@@ -65,11 +65,11 @@ ffplay -fflags nobuffer -flags low_delay -framedrop \
 - 服务端是否打印 `V4L2_CAMERA_STREAM_RUNNING`。
 - H.264 是否包含 SPS/PPS；本服务会在新客户端连接时补发缓存参数集。
 
-## Q: Qt 客户端一连接，ffplay 就断了
+## Qt 客户端一连接，ffplay 就断了
 
 这是设计行为：端口 5001 是**单客户端替换模式**。后连接者会关闭旧连接。调试单摄像头时只保留一个 ffplay 或 Qt 客户端。
 
-## Q: 输出 FPS 不是 30
+## 输出 FPS 不是 30
 
 ```bash
 v4l2-ctl --device=/dev/videoN \
@@ -83,7 +83,7 @@ v4l2-ctl --device=/dev/videoN --list-formats-ext
 - decoded 增长但 encoded 不增长：MPP 编码问题。
 - encoded 正常但 PC 卡顿：网络或 PC 解码问题。
 
-## Q: 内存或 fd 持续增长
+## 内存或 fd 持续增长
 
 服务关闭顺序是 TCP → encoder → decoder → capture。确认进程确实收到 SIGTERM，而不是被强杀：
 
@@ -99,9 +99,9 @@ ps aux | grep v4l2_camera_stream
 ss -ltnp | grep 5001
 ```
 
-## Q: 如何报告问题？
+## 问题报告所需信息
 
-请附：
+提交问题时请附：
 
 - 开发板型号和系统/内核版本。
 - 摄像头真实设备路径和 `v4l2-ctl --list-formats-ext` 输出。

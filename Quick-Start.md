@@ -1,6 +1,6 @@
-# 1. 快速开始 / Quick Start
+# 1. 快速开始
 
-> 目标：15 分钟内在 RK3588 上看到单摄像头画面。
+本页按检查设备、编译、运行和 PC 播放的顺序验证单摄像头推流。
 
 ## 前置条件
 
@@ -26,7 +26,7 @@ cd zero-copy-v4l2-camera-stream
 make -j4
 ```
 
-成功产物：`build/v4l2_camera_stream`。
+构建产物为 `build/v4l2_camera_stream`。
 
 ## 3. 运行
 

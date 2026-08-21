@@ -1,4 +1,4 @@
-# 8. API 参考 / API Reference
+# 8. API 参考
 
 ## V4L2MjpegCapture
 
@@ -99,7 +99,7 @@ v4l2_camera_stream [DEVICE=/dev/video29] [TCP_PORT=5001] [FRAME_LIMIT=0]
 ```
 
 - `FRAME_LIMIT=0`：无限运行。
-- `FRAME_LIMIT>0`：编码指定帧数后退出，适合自动验收。
+- `FRAME_LIMIT>0`：编码指定帧数后退出，用于自动验收。
 - 参数非法返回 2；初始化阶段错误返回 3~7；帧数/错误验收失败返回 10。
 
 ## 运行状态输出
@@ -110,6 +110,6 @@ V4L2_CAMERA_PROGRESS captured=... decoded=... encoded=... fps=... errors=...
 V4L2_CAMERA_STREAM_STOPPED captured=... decoded=... encoded=... fps=... errors=...
 ```
 
-这些行适合 systemd journal、自动化测试和 Qt 客户端故障报告解析。
+systemd journal、自动化测试和 Qt 客户端故障报告可直接解析这些状态行。
 
 **上一页**：[7. 常见问题](FAQ-and-Troubleshooting) | **下一页**：[9. 协议与客户端](Protocol-and-Client)

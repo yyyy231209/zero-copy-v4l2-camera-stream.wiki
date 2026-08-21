@@ -1,4 +1,4 @@
-# 9. 协议与客户端 / Protocol and Client
+# 9. 协议与客户端
 
 ## TCP 协议
 
@@ -22,7 +22,7 @@ ffplay -fflags nobuffer -flags low_delay -framedrop \
 
 ## FFmpeg API
 
-典型解码流程：
+解码流程如下：
 
 ```cpp
 AVCodecParserContext* parser = av_parser_init(AV_CODEC_ID_H264);
