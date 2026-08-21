@@ -5,7 +5,7 @@
 
 ## 🚀 项目定位 / Overview
 
-这是一个与四路全景和 NPU 检测**并行运行**的独立服务，用于把单摄像头画面推送给 PC 端监控软件（ffplay / 银河监视器）。它不修改全景主链路，也不依赖 OpenCV、RGA 或 OpenCL。
+这是一个与四路全景和 NPU 检测**并行运行**的独立服务，用于把单摄像头画面推送给 PC 端监控软件（ffplay / [panorama-detect-monitor](https://github.com/yyyy231209/panorama-detect-monitor)）。它不修改全景主链路，也不依赖 OpenCV、RGA 或 OpenCL。
 
 ## 📖 Wiki 导航 / Navigation
 
@@ -45,6 +45,6 @@
 - [zero-copy-vpu-gpu-rga-stitch](https://github.com/yyyy231209/zero-copy-vpu-gpu-rga-stitch)：四路全景，TCP 5000
 - [zero-copy-tri-core-npu-inference](https://github.com/yyyy231209/zero-copy-tri-core-npu-inference)：三核 NPU 检测
 - [zero-copy-panorama-npu-pipeline](https://github.com/yyyy231209/zero-copy-panorama-npu-pipeline)：全景+NPU 集成
-- `galaxy-monitor`：PC Qt 客户端（配套项目）
+- [panorama-detect-monitor](https://github.com/yyyy231209/panorama-detect-monitor)：PC 端 Qt 监控客户端（配套项目）
 
 **下一步**：[1. 快速开始](Quick-Start)

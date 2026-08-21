@@ -7,15 +7,18 @@
 ```cpp
 class V4L2MjpegCapture {
 public:
-    int open_device(const std::string& device, int width, int height, int fps);
+    int open_device(const std::string &path, int width = 1280,
+                    int height = 720, int fps = 30);
     int start();
     int dequeue(MjpegDmaFrame** frame);
     int queue(MjpegDmaFrame* frame);
     void stop() noexcept;
     int width() const noexcept;
     int height() const noexcept;
+    int fps() const noexcept;
     bool auto_exposure_enabled() const noexcept;
     bool auto_gain_enabled() const noexcept;
+    int set_auto_controls();
 };
 ```
 
@@ -83,11 +86,11 @@ void tcp_stream_close() noexcept;
 头文件：`include/dma_alloc.h`
 
 ```cpp
-int dma_buf_alloc(std::size_t size, int* fd, void** va);
-void dma_buf_free(std::size_t size, int* fd, void* va);
+int dma_buf_alloc(const char *heap_path, std::size_t size, int *fd, void **va);
+void dma_buf_free(std::size_t size, int *fd, void *va) noexcept;
 ```
 
-分配返回 fd + mmap 地址；失败路径必须关闭 heap fd、dma fd 和 mmap。释放时先 `munmap`，再 `close`。
+`heap_path` 指定 dma-heap 节点（如 `/dev/dma_heap/system-uncached`）。分配返回 fd + mmap 地址；失败路径必须关闭 heap fd、dma fd 和 mmap。释放时先 `munmap`，再 `close`。
 
 ## 主程序参数
 
